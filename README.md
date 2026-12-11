@@ -75,7 +75,7 @@ That makes this a clean proof of concept for the pipeline and the recommendation
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/fridge-rescue.git
+git clone https://github.com/asem-gg/fridge-rescue.git
 cd fridge-rescue
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
