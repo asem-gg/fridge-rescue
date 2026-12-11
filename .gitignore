@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+# Full dataset (~211 MB CSV) is not tracked, see data/README.md
+data/*.csv
+!data/sample_2100_rows.csv
+data/*.zip
+dataset/
