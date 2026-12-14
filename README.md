@@ -102,16 +102,42 @@ python src/train.py --data data/final_food_waste_dataset_v2.csv
 
 > The saved model was trained with scikit-learn 1.6.1, which is why `requirements.txt` pins it. Loading a `.pkl` with a different version can fail.
 
+## Graphical interface
+
+A small web app (Streamlit) sits on top of the saved model so you can use it without touching code.
+
+<p align="center">
+  <img src="assets/gui_check_a_product.png" width="48%" alt="Check a product tab">
+  <img src="assets/gui_basket.png" width="48%" alt="My fridge basket tab">
+</p>
+
+- **Check a product:** pick a product, quantity and price, and get the risk level, the advice and the model's confidence.
+- **My fridge basket:** add several items (or load an example) and get a ranked "what to use first" list you can download as CSV.
+- **About the model:** metrics, charts and the note about the rule-based labels.
+
+Run it:
+
+```bash
+# Windows: double-click run_app.bat   (Mac/Linux: ./run_app.sh)
+# or manually, after installing the requirements:
+streamlit run src/app.py
+```
+
+It opens at http://localhost:8501.
+
 ## Repository layout
 
 ```
 fridge-rescue/
-├── assets/          charts used in this README
+├── assets/          charts and app screenshots used in this README
 ├── data/            dataset schema + 2,100-row sample
-├── models/          fridge_rescue_model.pkl (trained pipeline)
+├── models/          fridge_rescue_model.pkl, product_catalog.json
 ├── notebooks/       Final_ML_Project.ipynb (full exploration, with outputs)
 ├── results/         model_comparison.csv
-├── src/             train.py, predict.py
+├── src/             app.py (GUI), train.py, predict.py, build_catalog.py
+├── .streamlit/      app theme
+├── run_app.bat      one-click launcher (Windows)
+├── run_app.sh       launcher (Mac/Linux)
 └── requirements.txt
 ```
 
